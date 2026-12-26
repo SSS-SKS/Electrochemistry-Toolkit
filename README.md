@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/SSS-SKS/Electrochemistry-Toolkit/actions/workflows/check.yml/badge.svg)](https://github.com/SSS-SKS/Electrochemistry-Toolkit/actions/workflows/check.yml) · [MIT](LICENSE) · [中文说明](#数据与方法)
 
-Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution of relaxation times (DRT). Python 3.10+. The CLI runs locally and never uploads data. Only DRT needs NumPy and SciPy.
+Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution of relaxation times (DRT). Python 3.10+. The CLI runs locally and never uploads data. Lin-KK uses NumPy. DRT adds SciPy and contour plots use Matplotlib.
 
 ![Synthetic window screening and DRT](analysis.svg)
 
@@ -75,7 +75,20 @@ minimize mean(|Zfit − Z|²) + λ ||D²m||²    with Rs ≥ 0, m ≥ 0
 
 - 默认输出 JSON，包含串联电阻、分布积分电阻、复数 RMSE、峰位、重构阻抗和逐点残差幅值。峰位只报告突出度达到最大密度 5% 的内部峰。
 - `--distribution-csv` 把时间常数与密度写到标准输出，诊断写到标准错误。密度按自然对数定义，积分时需乘 Δlnτ。
-- 感性响应、频率缺口和边界堆积可能导致偏差。请先检查警告和重构误差。此工具不进行 Kramers–Kronig 一致性检验，也不自动指认反应机制。
+- 感性响应、频率缺口和边界堆积可能导致偏差。请先检查警告和重构误差。可另行运行 `kk` 检查一致性。峰位不能单独用来指认反应机制。
+
+## Lin-KK and automatic DRT smoothing
+
+```sh
+python electrochem.py kk synthetic/eis.csv
+python electrochem.py drt synthetic/eis.csv --lambda auto
+```
+
+Lin-KK reports signed residuals, the worst frequency and a model-order sweep. Automatic DRT smoothing compares nine weights by holding out complex frequency pairs. Use `--inductance` for a series L term in DRT. [Methods and experiment](STATE-V.md).
+
+![Public cell 25C01, State V, cycle-resolved DRT](state-v.png)
+
+Cell 25C01, State V. Orange marks values above 0.5 Ω. The right edge shows unresolved boundary mass. Derived from [Zhang et al., Zenodo](https://doi.org/10.5281/zenodo.3633835) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The figure shares that license. MIT applies to code.
 
 ## Reproducibility
 

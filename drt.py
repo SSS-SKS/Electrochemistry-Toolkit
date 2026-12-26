@@ -3,7 +3,7 @@
 import math
 
 
-def drt(rows, lam=0.0001):
+def drt(rows, lam=0.0001, inductance=False):
     """Fit absolute complex residuals. Return JSON-ready diagnostics and curves."""
     try:
         import numpy as np
@@ -11,7 +11,7 @@ def drt(rows, lam=0.0001):
         from scipy.signal import find_peaks
     except ImportError as exc:
         raise ValueError("DRT requires python -m pip install -r requirements-drt.txt") from exc
-    if not math.isfinite(lam) or lam <= 0:
+    if lam != "auto" and (not math.isfinite(lam) or lam <= 0):
         raise ValueError("lambda must be positive and finite")
     a = np.asarray(rows, dtype=float)
     if a.ndim != 2 or a.shape[1] != 3 or len(a) < 12 or not np.isfinite(a).all():
@@ -32,22 +32,47 @@ def drt(rows, lam=0.0001):
         raise ValueError("Frequency scale outside supported range")
     tau = np.exp(log_tau)
     kernel = 1/(1+1j*np.exp(np.log(f[:, None]) + math.log(2*math.pi) + log_tau))
-    matrix = np.column_stack((np.ones(len(f)), kernel))
+    base = [np.ones(len(f))]
+    if inductance:
+        base.append(1j*f/max(f))
+    matrix = np.column_stack([*base, kernel])
     penalty = np.diff(np.eye(count), n=2, axis=0)
-    penalty = np.pad(penalty, ((0, 0), (1, 0)))  # no penalty on the series resistor
-    design = np.vstack((matrix.real, matrix.imag, math.sqrt(lam*len(f))*penalty))
-    rhs = np.concatenate((re, im, np.zeros(count-2)))
-    try:
-        fit, _ = nnls(design, rhs, maxiter=20*count)
-    except RuntimeError as exc:
-        raise ValueError("NNLS failed to converge. Check spectrum and regularization") from exc
+    penalty = np.pad(penalty, ((0, 0), (len(base), 0)))
+    z = re + 1j*im
+
+    def solve(idx, weight):
+        block = matrix[idx]
+        design = np.vstack((block.real, block.imag, math.sqrt(weight*len(idx))*penalty))
+        rhs = np.concatenate((re[idx], im[idx], np.zeros(count-2)))
+        try:
+            return nnls(design, rhs, maxiter=20*count)[0]
+        except RuntimeError as exc:
+            raise ValueError("NNLS failed to converge. Check spectrum and regularization") from exc
+
+    order = np.argsort(f)
+    scores = []
+    if lam == "auto":
+        # Keep endpoints in training so all folds share the same tau grid.
+        for power in range(-8, 1):
+            weight = 10.0**power
+            total = 0.0
+            for fold in range(4):
+                test = order[1:-1][fold::4]
+                train = order[~np.isin(order, test)]
+                error = matrix[test] @ solve(train, weight) - z[test]
+                total += float(np.vdot(error, error).real)
+            scores.append(dict(lam=weight, rmse_ohm=math.sqrt(total/(len(f)-2))))
+        lam = min(scores, key=lambda r: (r["rmse_ohm"], -r["lam"]))["lam"]
+    fit = solve(order, lam)
     predicted = matrix @ fit
     delta = predicted - (re + 1j*im)
-    mass = fit[1:]
+    mass = fit[-count:]
     density = mass / step
     peaks, _ = find_peaks(density, prominence=.05*density.max())
     warnings = []
-    if np.any(im > 0):
+    if scores and lam in (1e-8, 1.0):
+        warnings.append("Selected lambda at search boundary")
+    if np.any(im > 0) and not inductance:
         warnings.append("Positive Im Z: this kernel cannot fit inductive contributions")
     if np.diff(np.sort(np.log10(f))).max() > .5:
         warnings.append("Frequency gap above half a decade")
@@ -55,7 +80,9 @@ def drt(rows, lam=0.0001):
         warnings.append("Boundary mass: Rs and integrated resistance may be biased")
     if not len(peaks):
         warnings.append("No resolved interior peak")
-    return dict(lambda_value=lam, Rs_ohm=float(fit[0]), integrated_R_ohm=float(mass.sum()),
+    return dict(lambda_value=lam, cv_scores=scores,
+                L_H=float(fit[1]/(2*math.pi*max(f))) if inductance else 0.0,
+                Rs_ohm=float(fit[0]), integrated_R_ohm=float(mass.sum()),
                 complex_rmse_ohm=float(np.sqrt(np.mean(abs(delta)**2))),
                 peak_tau_s=tau[peaks].tolist(), warnings=warnings,
                 distribution=dict(tau_s=tau.tolist(), gamma_ohm_per_ln_tau=density.tolist()),

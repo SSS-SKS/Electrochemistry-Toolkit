@@ -20,3 +20,9 @@
 !/plot_analysis.py
 !/analysis.svg
 !/VALIDATION.md
+!/STATE-V.md
+!/lin_kk.py
+!/contour.py
+!/validate_zenodo.py
+!/test_impedance.py
+!/state-v.png

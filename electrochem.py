@@ -95,7 +95,7 @@ def eis(rows):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     modes = p.add_subparsers(dest="kind", required=True)
-    for name in (*HEADERS, "drt"):
+    for name in (*HEADERS, "drt", "kk"):
         sub = modes.add_parser(name)
         sub.add_argument("csv", type=Path)
         if name == "tafel":
@@ -107,16 +107,20 @@ def main():
             sub.add_argument("--min-r2", type=float)
             sub.add_argument("--max-rmse-mv", type=float)
             sub.add_argument("--max-drift", type=float)
+        if name == "kk":
+            sub.add_argument("--elements", type=int)
+            sub.add_argument("--capacitance", action="store_true")
         if name == "drt":
-            sub.add_argument("--lambda", dest="lam", type=float, default=.0001)
+            sub.add_argument("--inductance", action="store_true")
+            sub.add_argument("--lambda", dest="lam", type=lambda s: s if s == "auto" else float(s), default=.0001)
             sub.add_argument("--distribution-csv", action="store_true",
                              help="Write only tau and density to stdout; diagnostics to stderr")
     args = p.parse_args()
     try:
-        rows = read_csv(args.csv, "eis" if args.kind == "drt" else args.kind)
+        rows = read_csv(args.csv, "eis" if args.kind in ("drt", "kk") else args.kind)
         if args.kind == "drt":
             from drt import drt
-            values = drt(rows, args.lam)
+            values = drt(rows, args.lam, args.inductance)
             if args.distribution_csv:
                 curve = values.pop("distribution")
                 values.pop("reconstruction")
@@ -125,6 +129,9 @@ def main():
                 writer.writerow(curve.keys())
                 writer.writerows(zip(*curve.values()))
                 return
+        elif args.kind == "kk":
+            from lin_kk import lin_kk
+            values = lin_kk(rows, args.elements, args.capacitance)
         elif args.kind == "eis":
             values = eis(rows)
         else:
