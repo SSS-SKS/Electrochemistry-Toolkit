@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 385" font-family="Times New Roman,serif" fill="#153c54" font-size="18">
+<rect width="1000" height="385" fill="#f5fafc" rx="18"/>
+<text x="74" y="45" text-anchor="start" font-size="26">Tafel   /   60 mV per decade</text>
+<text x="74" y="81" text-anchor="start" font-size="18">Overpotential (mV)</text>
+<path d="M74.0 98v188" stroke="#d5e2e9"/>
+<text x="74.0" y="309" text-anchor="middle" font-size="18">-5</text>
+<path d="M199.0 98v188" stroke="#d5e2e9"/>
+<text x="199.0" y="309" text-anchor="middle" font-size="18">-4</text>
+<path d="M324.0 98v188" stroke="#d5e2e9"/>
+<text x="324.0" y="309" text-anchor="middle" font-size="18">-3</text>
+<path d="M449.0 98v188" stroke="#d5e2e9"/>
+<text x="449.0" y="309" text-anchor="middle" font-size="18">-2</text>
+<path d="M74 286.0h375" stroke="#d5e2e9"/>
+<text x="62" y="292.0" text-anchor="end" font-size="18">80</text>
+<path d="M74 239.0h375" stroke="#d5e2e9"/>
+<text x="62" y="245.0" text-anchor="end" font-size="18">140</text>
+<path d="M74 192.0h375" stroke="#d5e2e9"/>
+<text x="62" y="198.0" text-anchor="end" font-size="18">200</text>
+<path d="M74 145.0h375" stroke="#d5e2e9"/>
+<text x="62" y="151.0" text-anchor="end" font-size="18">260</text>
+<path d="M74 98.0h375" stroke="#d5e2e9"/>
+<text x="62" y="104.0" text-anchor="end" font-size="18">320</text>
+<text x="261" y="341" text-anchor="middle" font-size="18">log₁₀ (|j| / A cm⁻²)</text>
+<polyline points="74.00,270.33 86.50,265.63 99.00,260.93 111.50,256.23 124.00,251.53 136.50,246.83 149.00,242.13 161.50,237.43 174.00,232.73 186.50,228.03 199.00,223.33 211.50,218.63 224.00,213.93 236.50,209.23 249.00,204.53 261.50,199.83 274.00,195.13 286.50,190.43 299.00,185.73 311.50,181.03 324.00,176.33 336.50,171.63 349.00,166.93 361.50,162.23 374.00,157.53 386.50,152.83 399.00,148.13 411.50,143.43 424.00,138.73 436.50,134.03 449.00,129.33" fill="none" stroke="#087971" stroke-width="3"/>
+<circle cx="74.00" cy="270.33" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="99.00" cy="260.93" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="124.00" cy="251.53" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="149.00" cy="242.13" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="174.00" cy="232.73" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="199.00" cy="223.33" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="224.00" cy="213.93" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="249.00" cy="204.53" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="274.00" cy="195.13" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="299.00" cy="185.73" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="324.00" cy="176.33" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="349.00" cy="166.93" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="374.00" cy="157.53" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="399.00" cy="148.13" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="424.00" cy="138.73" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<circle cx="449.00" cy="129.33" r="3" fill="white" stroke="#087971" stroke-width="2"/>
+<text x="560" y="45" text-anchor="start" font-size="26">Nyquist   /   Rct = 40 Ω</text>
+<text x="560" y="81" text-anchor="start" font-size="18">−Im Z (Ω)</text>
+<path d="M560.0 98v188" stroke="#d5e2e9"/>
+<text x="560.0" y="309" text-anchor="middle" font-size="18">0</text>
+<path d="M685.0 98v188" stroke="#d5e2e9"/>
+<text x="685.0" y="309" text-anchor="middle" font-size="18">15</text>
+<path d="M810.0 98v188" stroke="#d5e2e9"/>
+<text x="810.0" y="309" text-anchor="middle" font-size="18">30</text>
+<path d="M935.0 98v188" stroke="#d5e2e9"/>
+<text x="935.0" y="309" text-anchor="middle" font-size="18">45</text>
+<path d="M560 286.0h375" stroke="#d5e2e9"/>
+<text x="548" y="292.0" text-anchor="end" font-size="18">0</text>
+<path d="M560 239.0h375" stroke="#d5e2e9"/>
+<text x="548" y="245.0" text-anchor="end" font-size="18">5</text>
+<path d="M560 192.0h375" stroke="#d5e2e9"/>
+<text x="548" y="198.0" text-anchor="end" font-size="18">10</text>
+<path d="M560 145.0h375" stroke="#d5e2e9"/>
+<text x="548" y="151.0" text-anchor="end" font-size="18">15</text>
+<path d="M560 98.0h375" stroke="#d5e2e9"/>
+<text x="548" y="104.0" text-anchor="end" font-size="18">20</text>
+<text x="747" y="341" text-anchor="middle" font-size="18">Re Z (Ω)</text>
+<polyline points="918.33,285.06 918.33,284.81 918.33,284.50 918.32,284.11 918.32,283.63 918.31,283.01 918.30,282.24 918.28,281.26 918.25,280.04 918.20,278.50 918.12,276.56 918.00,274.12 917.81,271.05 917.50,267.19 917.01,262.36 916.24,256.30 915.03,248.75 913.13,239.38 910.16,227.84 905.56,213.81 898.53,197.12 888.00,177.86 872.69,156.74 851.35,135.34 823.34,116.27 789.29,102.85 751.57,98.00 713.87,102.90 679.84,116.35 651.86,135.44 630.56,156.84 615.27,177.96 604.76,197.20 597.75,213.89 593.16,227.90 590.19,239.43 588.30,248.79 587.09,256.34 586.32,262.38 585.83,267.21 585.53,271.06 585.33,274.13 585.21,276.57 585.13,278.50 585.08,280.05 585.05,281.27 585.03,282.24 585.02,283.02 585.01,283.63 585.01,284.12 585.01,284.50 585.00,284.81 585.00,285.06 585.00,285.25 585.00,285.40 585.00,285.53 585.00,285.62 585.00,285.70 585.00,285.76 585.00,285.81 585.00,285.85" fill="none" stroke="#3065a0" stroke-width="3"/>
+<circle cx="918.33" cy="285.06" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="918.33" cy="284.50" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="918.32" cy="283.63" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="918.30" cy="282.24" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="918.25" cy="280.04" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="918.12" cy="276.56" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="917.81" cy="271.05" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="917.01" cy="262.36" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="915.03" cy="248.75" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="910.16" cy="227.84" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="898.53" cy="197.12" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="872.69" cy="156.74" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="823.34" cy="116.27" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="751.57" cy="98.00" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="679.84" cy="116.35" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="630.56" cy="156.84" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="604.76" cy="197.20" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="593.16" cy="227.90" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="588.30" cy="248.79" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="586.32" cy="262.38" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.53" cy="271.06" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.21" cy="276.57" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.08" cy="280.05" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.03" cy="282.24" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.01" cy="283.63" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.01" cy="284.50" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.00" cy="285.06" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.00" cy="285.40" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.00" cy="285.62" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.00" cy="285.76" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<circle cx="585.00" cy="285.85" r="3" fill="white" stroke="#3065a0" stroke-width="2"/>
+<text x="500" y="374" text-anchor="middle" font-size="16">Synthetic curves   ·   No experimental data</text>
+</svg>

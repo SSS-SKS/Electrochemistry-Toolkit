@@ -1,0 +1,13 @@
+# Keep all new files local unless explicitly selected for publication.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/.github/
+!/.github/workflows/
+!/.github/workflows/check.yml
+!/electrochem.py
+!/synthetic.py
+!/test_electrochem.py
+!/preview.py
+!/preview.svg
