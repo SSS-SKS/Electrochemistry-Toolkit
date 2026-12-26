@@ -34,3 +34,13 @@
 !/DIAGNOSTICS.md
 !/windows.png
 !/residuals.png
+!/SERIES.md
+!/series.py
+!/instruments.py
+!/origin_map.py
+!/plot_series.py
+!/validate_series.py
+!/validate_formats.py
+!/test_series.py
+!/tracking.png
+!/origin-map.png

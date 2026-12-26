@@ -14,6 +14,14 @@ Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution 
 
 Cycle 121 of cell 25C01. Derived from [Zhang et al.](https://zenodo.org/records/3633835), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+## Multi-spectrum analysis
+
+[Import Gamry and EC-Lab text, estimate bootstrap intervals, track peaks and create editable Origin contours](SERIES.md).
+
+![Public battery data, uncertainty and peak trajectories](tracking.png)
+
+State V measurements from [Zhang et al.](https://zenodo.org/records/3633835), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tracks indicate proximity in relaxation time.
+
 ## Quick start
 
 ```sh
