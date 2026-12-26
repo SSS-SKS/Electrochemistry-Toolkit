@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: MIT
-"""Local-only analysis of Tafel and single-RC impedance CSV files."""
+"""Local-only analysis of Tafel, single-RC impedance and DRT CSV files."""
 import argparse
 import csv
 import json
 import math
+import sys
 from pathlib import Path
 from statistics import fmean
 
@@ -94,15 +95,49 @@ def eis(rows):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     modes = p.add_subparsers(dest="kind", required=True)
-    for name in HEADERS:
+    for name in (*HEADERS, "drt"):
         sub = modes.add_parser(name)
         sub.add_argument("csv", type=Path)
         if name == "tafel":
-            sub.add_argument("--window", nargs=2, type=float, required=True, metavar=("MIN", "MAX"))
+            group = sub.add_mutually_exclusive_group(required=True)
+            group.add_argument("--window", nargs=2, type=float, metavar=("MIN", "MAX"))
+            group.add_argument("--auto", action="store_true")
+            sub.add_argument("--min-points", type=int)
+            sub.add_argument("--min-decades", type=float)
+            sub.add_argument("--min-r2", type=float)
+            sub.add_argument("--max-rmse-mv", type=float)
+            sub.add_argument("--max-drift", type=float)
+        if name == "drt":
+            sub.add_argument("--lambda", dest="lam", type=float, default=.0001)
+            sub.add_argument("--distribution-csv", action="store_true",
+                             help="Write only tau and density to stdout; diagnostics to stderr")
     args = p.parse_args()
     try:
-        rows = read_csv(args.csv, args.kind)
-        values = eis(rows) if args.kind == "eis" else tafel(rows, *args.window)
+        rows = read_csv(args.csv, "eis" if args.kind == "drt" else args.kind)
+        if args.kind == "drt":
+            from drt import drt
+            values = drt(rows, args.lam)
+            if args.distribution_csv:
+                curve = values.pop("distribution")
+                values.pop("reconstruction")
+                print(json.dumps(values, allow_nan=False), file=sys.stderr)
+                writer = csv.writer(sys.stdout, lineterminator="\n")
+                writer.writerow(curve.keys())
+                writer.writerows(zip(*curve.values()))
+                return
+        elif args.kind == "eis":
+            values = eis(rows)
+        else:
+            options = {k: v for k, v in vars(args).items()
+                       if k.startswith(("min_", "max_")) and v is not None}
+            if args.auto:
+                from screening import screen
+                info = screen(rows, **options)
+                values = {**tafel(rows, *info["window_A_cm2"]), **info}
+            else:
+                if options:
+                    p.error("thresholds require --auto")
+                values = tafel(rows, *args.window)
         print(json.dumps(values, indent=2, allow_nan=False))
     except (ValueError, ArithmeticError, OSError, csv.Error) as exc:
         p.error(str(exc))

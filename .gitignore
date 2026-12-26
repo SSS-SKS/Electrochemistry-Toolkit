@@ -11,3 +11,12 @@
 !/test_electrochem.py
 !/preview.py
 !/preview.svg
+!/drt.py
+!/screening.py
+!/test_analysis.py
+!/requirements-drt.txt
+!/benchmark.py
+!/public_check.py
+!/plot_analysis.py
+!/analysis.svg
+!/VALIDATION.md

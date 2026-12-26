@@ -2,20 +2,27 @@
 
 [![Tests](https://github.com/SSS-SKS/Electrochemistry-Toolkit/actions/workflows/check.yml/badge.svg)](https://github.com/SSS-SKS/Electrochemistry-Toolkit/actions/workflows/check.yml) · [MIT](LICENSE) · [中文说明](#数据与方法)
 
-Fit a signed Tafel slope in an explicit current window or estimate a single RC time constant from complex impedance. Python 3.10+, standard library only. The CLI reads local CSV files and writes JSON to standard output.
+Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution of relaxation times (DRT). Python 3.10+. The CLI runs locally and never uploads data. Only DRT needs NumPy and SciPy.
 
-![Synthetic Tafel and Nyquist examples](preview.svg)
+![Synthetic window screening and DRT](analysis.svg)
+
+[Validation and limitations](VALIDATION.md) · [自动选区](#自动筛选-tafel-窗口) · [DRT 反演](#drt-反演)
 
 ## Quick start
 
 ```sh
 python synthetic.py
+python electrochem.py tafel synthetic/tafel.csv --auto
 python electrochem.py tafel synthetic/tafel.csv --window 1e-5 1e-2
 python electrochem.py eis synthetic/eis.csv
+python -m pip install -r requirements-drt.txt
+python electrochem.py drt synthetic/eis.csv --lambda 0.0001 > fit.json
+python electrochem.py drt synthetic/eis.csv --distribution-csv > distribution.csv
 python -m unittest -v
+python benchmark.py
 ```
 
-Run from the repository root. The generator refuses to overwrite an existing CSV. [preview.py](preview.py) regenerates the figure from the built-in functions. No experimental measurements are included.
+Run from the repository root. The generator refuses to overwrite an existing CSV. [plot_analysis.py](plot_analysis.py) regenerates the figure from synthetic seed 100. [preview.py](preview.py) generates the [single-arc example](preview.svg). No private measurements are included.
 
 | Synthetic example | Known input | Expected fit |
 |---|---|---|
@@ -41,6 +48,34 @@ Z(f) = Rs + Rct / (1 + i 2π f τ)
 ```
 
 程序在测量频带对应的对数时间常数区间内粗扫，再细化最优区间。每个候选时间常数下求解两个线性电阻参数，结果包含复数残差的均方根。若频带未覆盖单弧峰值，或所得电阻不符合约束，程序会报错。该模型不包含扩散尾、常相位元件或多弧分解。
+
+## 自动筛选 Tafel 窗口
+
+输入应来自单次连续扫描，电流同号且绝对值严格单调，支持逆序。请先分离往返扫描。程序保留原始相邻关系，拒绝零电流、重复幅值和跨支路数据。
+
+```sh
+python electrochem.py tafel synthetic/tafel.csv --auto --min-points 8 --min-decades 0.75 --min-r2 0.995 --max-rmse-mv 2 --max-drift 0.12
+```
+
+[筛选程序](screening.py) 枚举连续窗口，遇到相邻间距超过 0.30 dec 时分段。候选窗口需同时满足以上点数、跨度、R² 和 RMSE 条件。按点数平分后，两半斜率需与整体同号，斜率差除以整体斜率绝对值不得超过 12%。两端各取 0.40 dec 范围内的数据，至少取四点，各端局部斜率相对整体偏差也不得超过 12%。
+
+优先选跨度最大、其次点数最多、再其次 RMSE 最小的窗口。JSON 返回上下界、两半斜率差、最大端部偏差及所用阈值。无合格窗口时以非零状态退出。请用 `--window` 对照检查。计算量最坏为点数的平方。
+
+## DRT 反演
+
+[drt.py](drt.py) 接受与 EIS 相同的 CSV。要求至少 12 个互异正频率，总跨度 2 至 15 dec。模型为非负串联电阻与非负离散 RC 分布。各频点等权，实部和虚部同时拟合。
+
+```text
+Zfit = Rs + Σ m_j / (1 + i 2π f τ_j)
+minimize mean(|Zfit − Z|²) + λ ||D²m||²    with Rs ≥ 0, m ≥ 0
+γ_j = m_j / Δlnτ
+```
+
+在测量频带对应的 1/(2πf) 范围内，按 ln τ 等距取网格中点，每个数量级约 20 个。D² 是相邻电阻质量的二阶差分，Rs 不受惩罚。默认 λ 为 0.0001，可用 0.001 和 0.01 比较峰位与峰宽。正则化参数依赖离散化和噪声水平。
+
+- 默认输出 JSON，包含串联电阻、分布积分电阻、复数 RMSE、峰位、重构阻抗和逐点残差幅值。峰位只报告突出度达到最大密度 5% 的内部峰。
+- `--distribution-csv` 把时间常数与密度写到标准输出，诊断写到标准错误。密度按自然对数定义，积分时需乘 Δlnτ。
+- 感性响应、频率缺口和边界堆积可能导致偏差。请先检查警告和重构误差。此工具不进行 Kramers–Kronig 一致性检验，也不自动指认反应机制。
 
 ## Reproducibility
 
