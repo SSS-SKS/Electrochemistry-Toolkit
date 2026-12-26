@@ -40,9 +40,13 @@ def circuit(f, rs, inductance, branches):
     return rs+jw*inductance+sum(r/(1+(jw*tau)**n) for r, tau, n in branches)
 
 
-def fit_ecm(rows):
-    """Modulus-weighted multi-start Rs + L + two parallel R-CPE branches."""
-    f, re, im = np.asarray(rows).T
+def fit_ecm(rows, order=2):
+    """Modulus-weighted multi-start Rs + L + one to three series RQ arcs."""
+    if order not in (1, 2, 3):
+        raise ValueError("Choose 1, 2 or 3 branches")
+    f, re, im = np.asarray(rows, dtype=float).T
+    if not np.isfinite([f, re, im]).all() or min(f) <= 0 or len(set(f)) != len(f):
+        raise ValueError("Use finite readings and distinct positive frequencies")
     z = re+1j*im
     if np.any(abs(z) == 0):
         raise ValueError("Zero impedance")
@@ -51,12 +55,12 @@ def fit_ecm(rows):
     tau = 1/(2*np.pi*f[np.argmin(im)])
     low = 1/(20*np.pi*max(f))
     high = 10/(2*np.pi*min(f))
-    lb = np.log([1e-10, 1e-14, 1e-10, low, .3, 1e-10, low, .3])
-    ub = np.log([1e10, 1., 1e10, high, 1., 1e10, high, 1.])
+    lb = np.log([1e-10, 1e-14]+[1e-10, low, .3]*order)
+    ub = np.log([1e10, 1.]+[1e10, high, 1.]*order)
 
     def model(x):
         a = np.exp(x)
-        return circuit(f, a[0], a[1], a[2:].reshape(2, 3))
+        return circuit(f, a[0], a[1], a[2:].reshape(order, 3))
 
     def residual(x):
         err = (model(x)-z)/abs(z)
@@ -64,7 +68,14 @@ def fit_ecm(rows):
 
     fits = []
     for frac, ratio in [(.01, .0001), (.05, .003), (.25, .05), (.5, .25)]:
-        start = np.log([rs, 5e-7, rp*frac, tau*ratio, .8, rp*(1-frac), tau, .92])
+        if order == 1:
+            seed = [rp, tau*(.5+2*frac), .7+frac*.5]
+        elif order == 2:
+            seed = [rp*frac, tau*ratio, .8, rp*(1-frac), tau, .92]
+        else:
+            seed = [rp*frac/2, tau*ratio*.05, .8, rp*frac/2, tau*ratio, .85,
+                    rp*(1-frac), tau, .92]
+        start = np.log([rs, 5e-7]+seed)
         opt = least_squares(residual, np.clip(start, lb, ub), bounds=(lb, ub), max_nfev=1500)
         if opt.success:
             fits.append(opt)
@@ -72,9 +83,10 @@ def fit_ecm(rows):
         raise ValueError("All circuit starts failed")
     best = min(fits, key=lambda r: r.cost)
     a = np.exp(best.x)
-    branches = sorted(a[2:].reshape(2, 3), key=lambda b: b[1])
+    branches = sorted(a[2:].reshape(order, 3), key=lambda b: b[1])
     pred = model(best.x)
-    return dict(Rs=float(a[0]), L_H=float(a[1]), Rp=float(a[2]+a[5]),
+    return dict(Rs=float(a[0]), L_H=float(a[1]), Rp=float(sum(a[2::3])),
+                rank=int(np.linalg.matrix_rank(best.jac)),
                 branches=[dict(R=float(r), tau_s=float(tau), n=float(n), Q=float(tau**n/r))
                           for r, tau, n in branches],
                 bound_hit=bool(np.any(best.active_mask)), starts=len(fits),

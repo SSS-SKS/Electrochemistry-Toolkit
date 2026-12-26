@@ -51,3 +51,10 @@
 !/origin_sofc.py
 !/test_sofc.py
 !/sofc.png
+!/KINETICS.md
+!/kinetics.py
+!/test_kinetics.py
+!/origin_kinetics.py
+!/validate_oxygen.py
+!/plot_kinetics.py
+!/kinetics.png

@@ -6,6 +6,12 @@ Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution 
 
 ## SOFC temperature series
 
+[Peak activation energies, AICc/BIC selection and temperature–oxygen regression](KINETICS.md)
+
+![Peak kinetics and held-out validation](kinetics.png)
+
+Peak-area regressions and held-out impedance errors from [Sirvent et al.](https://zenodo.org/records/7060116), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 [Joint DRT, two-RQ circuit fits, apparent activation energies and editable Origin graphs](SOFC.md)
 
 ![Air and wet hydrogen measurements at five temperatures](sofc.png)
