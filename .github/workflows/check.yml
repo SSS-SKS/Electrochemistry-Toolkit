@@ -18,6 +18,7 @@ jobs:
       - run: python -m pip install -r requirements-drt.txt
       - run: python -m unittest -v
       - run: python benchmark.py
+      - run: python sofc.py synthetic/eis.csv synthetic/eis.csv synthetic/eis.csv --temps 630 660 690 --area 1 --electrodes 1 > smoke.json
       - run: python series.py synthetic/eis.csv --draws 100 > intervals.json
       - run: python series.py synthetic/eis.csv synthetic/eis.csv --conditions 1 2 > series.json
       - run: python -m pip install matplotlib

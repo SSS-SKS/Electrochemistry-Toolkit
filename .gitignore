@@ -44,3 +44,10 @@
 !/test_series.py
 !/tracking.png
 !/origin-map.png
+!/SOFC.md
+!/sofc.py
+!/validate_sofc.py
+!/plot_sofc.py
+!/origin_sofc.py
+!/test_sofc.py
+!/sofc.png

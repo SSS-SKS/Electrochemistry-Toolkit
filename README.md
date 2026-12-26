@@ -4,6 +4,16 @@
 
 Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution of relaxation times (DRT). Python 3.10+. The CLI runs locally and never uploads data. Lin-KK uses NumPy. DRT adds SciPy and contour plots use Matplotlib.
 
+## SOFC temperature series
+
+[Joint DRT, two-RQ circuit fits, apparent activation energies and editable Origin graphs](SOFC.md)
+
+![Air and wet hydrogen measurements at five temperatures](sofc.png)
+
+Symmetric cells with LSCrMn–SDC nanocomposite functional layers. Figure derived from [Sirvent et al.](https://zenodo.org/records/7060116), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Tafel and impedance examples
+
 ![Synthetic window screening and DRT](analysis.svg)
 
 [Validation and limitations](VALIDATION.md) · [自动选区](#自动筛选-tafel-窗口) · [DRT 反演](#drt-反演)
