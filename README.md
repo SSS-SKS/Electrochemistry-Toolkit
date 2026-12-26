@@ -8,6 +8,12 @@ Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution 
 
 [Validation and limitations](VALIDATION.md) · [自动选区](#自动筛选-tafel-窗口) · [DRT 反演](#drt-反演)
 
+[Peak areas, smoothing sensitivity, Lin-KK residuals and native Origin export](DIAGNOSTICS.md)
+
+![Public experimental DRT and integration windows](windows.png)
+
+Cycle 121 of cell 25C01. Derived from [Zhang et al.](https://zenodo.org/records/3633835), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Quick start
 
 ```sh
@@ -73,7 +79,7 @@ minimize mean(|Zfit − Z|²) + λ ||D²m||²    with Rs ≥ 0, m ≥ 0
 
 在测量频带对应的 1/(2πf) 范围内，按 ln τ 等距取网格中点，每个数量级约 20 个。D² 是相邻电阻质量的二阶差分，Rs 不受惩罚。默认 λ 为 0.0001，可用 0.001 和 0.01 比较峰位与峰宽。正则化参数依赖离散化和噪声水平。
 
-- 默认输出 JSON，包含串联电阻、分布积分电阻、复数 RMSE、峰位、重构阻抗和逐点残差幅值。峰位只报告突出度达到最大密度 5% 的内部峰。
+- 默认输出 JSON，包含串联电阻、分布积分电阻、复数 RMSE、峰位、重构阻抗和逐点残差幅值。峰位只报告去除两端各四格后，突出度达到内部最大密度 5% 的峰。
 - `--distribution-csv` 把时间常数与密度写到标准输出，诊断写到标准错误。密度按自然对数定义，积分时需乘 Δlnτ。
 - 感性响应、频率缺口和边界堆积可能导致偏差。请先检查警告和重构误差。可另行运行 `kk` 检查一致性。峰位不能单独用来指认反应机制。
 

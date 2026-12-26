@@ -26,3 +26,11 @@
 !/validate_zenodo.py
 !/test_impedance.py
 !/state-v.png
+!/peaks.py
+!/diagnostics.py
+!/test_peaks.py
+!/validate_windows.py
+!/origin_export.py
+!/DIAGNOSTICS.md
+!/windows.png
+!/residuals.png

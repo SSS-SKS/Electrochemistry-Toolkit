@@ -107,10 +107,13 @@ def main():
             sub.add_argument("--min-r2", type=float)
             sub.add_argument("--max-rmse-mv", type=float)
             sub.add_argument("--max-drift", type=float)
+        if name in ("drt", "kk"):
+            sub.add_argument("--plot", type=Path)
         if name == "kk":
             sub.add_argument("--elements", type=int)
             sub.add_argument("--capacitance", action="store_true")
         if name == "drt":
+            sub.add_argument("--sensitivity", action="store_true")
             sub.add_argument("--inductance", action="store_true")
             sub.add_argument("--lambda", dest="lam", type=lambda s: s if s == "auto" else float(s), default=.0001)
             sub.add_argument("--distribution-csv", action="store_true",
@@ -121,6 +124,12 @@ def main():
         if args.kind == "drt":
             from drt import drt
             values = drt(rows, args.lam, args.inductance)
+            if args.sensitivity or args.plot:
+                from peaks import sensitivity
+                values["sensitivity"] = sensitivity(rows, values, args.inductance)
+            if args.plot:
+                from diagnostics import plot_drt
+                plot_drt(values, args.plot)
             if args.distribution_csv:
                 curve = values.pop("distribution")
                 values.pop("reconstruction")
@@ -132,6 +141,9 @@ def main():
         elif args.kind == "kk":
             from lin_kk import lin_kk
             values = lin_kk(rows, args.elements, args.capacitance)
+            if args.plot:
+                from diagnostics import plot_kk
+                plot_kk(values, args.plot)
         elif args.kind == "eis":
             values = eis(rows)
         else:
@@ -146,7 +158,7 @@ def main():
                     p.error("thresholds require --auto")
                 values = tafel(rows, *args.window)
         print(json.dumps(values, indent=2, allow_nan=False))
-    except (ValueError, ArithmeticError, OSError, csv.Error) as exc:
+    except (ImportError, ValueError, ArithmeticError, OSError, csv.Error) as exc:
         p.error(str(exc))
 
 

@@ -8,7 +8,7 @@ def drt(rows, lam=0.0001, inductance=False):
     try:
         import numpy as np
         from scipy.optimize import nnls
-        from scipy.signal import find_peaks
+        from peaks import integrate
     except ImportError as exc:
         raise ValueError("DRT requires python -m pip install -r requirements-drt.txt") from exc
     if lam != "auto" and (not math.isfinite(lam) or lam <= 0):
@@ -68,7 +68,9 @@ def drt(rows, lam=0.0001, inductance=False):
     delta = predicted - (re + 1j*im)
     mass = fit[-count:]
     density = mass / step
-    peaks, _ = find_peaks(density, prominence=.05*density.max())
+    curve = dict(tau_s=tau.tolist(), gamma_ohm_per_ln_tau=density.tolist())
+    areas = integrate(curve)
+    peaks = [p["tau_s"] for p in areas["peaks"]]
     warnings = []
     if scores and lam in (1e-8, 1.0):
         warnings.append("Selected lambda at search boundary")
@@ -84,8 +86,8 @@ def drt(rows, lam=0.0001, inductance=False):
                 L_H=float(fit[1]/(2*math.pi*max(f))) if inductance else 0.0,
                 Rs_ohm=float(fit[0]), integrated_R_ohm=float(mass.sum()),
                 complex_rmse_ohm=float(np.sqrt(np.mean(abs(delta)**2))),
-                peak_tau_s=tau[peaks].tolist(), warnings=warnings,
-                distribution=dict(tau_s=tau.tolist(), gamma_ohm_per_ln_tau=density.tolist()),
+                peak_tau_s=peaks, areas=areas, warnings=warnings,
+                distribution=curve,
                 reconstruction=dict(f_Hz=f.tolist(), Zreal_ohm=predicted.real.tolist(),
                                     Zimag_ohm=predicted.imag.tolist(),
                                     residual_abs_ohm=abs(delta).tolist()))
