@@ -4,6 +4,12 @@
 
 Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution of relaxation times (DRT). Python 3.10+. The CLI runs locally and never uploads data. Lin-KK uses NumPy. DRT adds SciPy and contour plots use Matplotlib.
 
+## Interactive DRT and circuit analysis
+
+[Try the PrOx demo](https://sss-sks.github.io/SSS-SKS/eis/) · [Run Streamlit locally](JOINT.md)
+
+Compare one to three RQ branches, inspect the time intervals and export the joint fit. The online demo only serves precomputed public results. Use the local app for CSV, Gamry DTA or BioLogic MPT files.
+
 ## Bayesian prediction of SOFC polarization arcs
 
 [Global RQ inference, uncertainty and external validation](ARC.md) · 55 measured spectra from two research groups. Temperature-held-out arc error fell from 9.93% to 6.65% on PrOx. The same method averaged 4.00% on 40 external spectra with separate calibration per material and gas.

@@ -82,3 +82,9 @@
 !/plot_arc.py
 !/test_bayes_arc.py
 !/arc.png
+!/app.py
+!/JOINT.md
+!/prox_demo.json
+!/test_joint.py
+!/joint_rq.py
+!/requirements-app.txt

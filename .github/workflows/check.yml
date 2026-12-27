@@ -28,3 +28,5 @@ jobs:
       - run: python electrochem.py kk synthetic/eis.csv > kk.json
       - run: python electrochem.py drt synthetic/eis.csv --lambda auto > auto.json
       - run: python electrochem.py drt synthetic/eis.csv --distribution-csv > distribution.csv
+      - run: python -m pip install -r requirements-app.txt
+      - run: python -m unittest test_joint

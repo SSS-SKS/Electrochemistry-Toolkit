@@ -18,7 +18,10 @@ def number(token):
 
 
 def parse(path):
-    raw = path.read_bytes()
+    return parse_bytes(path.read_bytes())
+
+
+def parse_bytes(raw):
     try:
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
