@@ -58,3 +58,10 @@
 !/validate_oxygen.py
 !/plot_kinetics.py
 !/kinetics.png
+!/GLOBAL.md
+!/global_ecm.py
+!/validate_prox.py
+!/origin_global.py
+!/plot_global.py
+!/test_global.py
+!/prox.png

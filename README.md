@@ -4,6 +4,14 @@
 
 Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution of relaxation times (DRT). Python 3.10+. The CLI runs locally and never uploads data. Lin-KK uses NumPy. DRT adds SciPy and contour plots use Matplotlib.
 
+## Global oxygen-electrode fits
+
+[DRT peak orders, shared circuit parameters, bootstrap intervals and identifiability](GLOBAL.md)
+
+![PrOx symmetric oxygen electrode, 15 conditions](prox.png)
+
+Adapted from [Bartłomiej Lemieszek, 2025](https://doi.org/10.34808/a7qc-sx44), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## SOFC temperature series
 
 [Peak activation energies, AICc/BIC selection and temperature–oxygen regression](KINETICS.md)
