@@ -76,3 +76,9 @@
 !/plot_transfer.py
 !/test_transfer.py
 !/transfer.png
+!/ARC.md
+!/bayes_arc.py
+!/validate_arc.py
+!/plot_arc.py
+!/test_bayes_arc.py
+!/arc.png

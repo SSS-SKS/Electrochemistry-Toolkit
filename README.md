@@ -4,6 +4,10 @@
 
 Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution of relaxation times (DRT). Python 3.10+. The CLI runs locally and never uploads data. Lin-KK uses NumPy. DRT adds SciPy and contour plots use Matplotlib.
 
+## Bayesian prediction of SOFC polarization arcs
+
+[Global RQ inference, uncertainty and external validation](ARC.md) · 55 measured spectra from two research groups. Temperature-held-out arc error fell from 9.93% to 6.65% on PrOx. The same method averaged 4.00% on 40 external spectra with separate calibration per material and gas.
+
 ## Cross-temperature SOFC prediction
 
 [Activated transport, DRT constraints and model spread](TRANSFER.md) · PrOx symmetric electrodes, 15 measured spectra. Holding out complete temperatures reduced mean complex error from 8.16% to 4.72% with the physical model. Arc shape error remained near 10%.
