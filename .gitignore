@@ -65,3 +65,9 @@
 !/plot_global.py
 !/test_global.py
 !/prox.png
+!/DIFFUSION.md
+!/diffusion.py
+!/origin_diffusion.py
+!/plot_diffusion.py
+!/test_diffusion.py
+!/diffusion.png

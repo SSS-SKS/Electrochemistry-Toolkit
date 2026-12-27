@@ -231,26 +231,32 @@ def analyze_grid(grid, draws=300, seed=42):
     return report
 
 
+def read_manifest(path):
+    import csv
+    from series import load
+
+    grid = {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream)
+        if reader.fieldnames != ["temp_C", "oxygen_fraction", "file"]:
+            raise ValueError("Expected temp_C,oxygen_fraction,file")
+        for row in reader:
+            key = (float(row["temp_C"]), float(row["oxygen_fraction"]))
+            if key in grid:
+                raise ValueError("One spectrum per condition required")
+            grid[key] = np.asarray(load(path.parent/row["file"]), float)
+    return grid
+
+
 if __name__ == "__main__":
     import argparse
-    import csv
     import json
     from pathlib import Path
-    from series import load
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--draws", type=int, default=300)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
-    grid = {}
-    with args.manifest.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream)
-        if reader.fieldnames != ["temp_C", "oxygen_fraction", "file"]:
-            parser.error("Expected temp_C,oxygen_fraction,file")
-        for row in reader:
-            key = (float(row["temp_C"]), float(row["oxygen_fraction"]))
-            if key in grid:
-                parser.error("One spectrum per condition required")
-            grid[key] = np.asarray(load(args.manifest.parent/row["file"]), float)
+    grid = read_manifest(args.manifest)
     print(json.dumps(analyze_grid(grid, args.draws, args.seed), allow_nan=False))
