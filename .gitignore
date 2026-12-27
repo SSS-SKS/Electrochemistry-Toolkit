@@ -71,3 +71,8 @@
 !/plot_diffusion.py
 !/test_diffusion.py
 !/diffusion.png
+!/TRANSFER.md
+!/transfer.py
+!/plot_transfer.py
+!/test_transfer.py
+!/transfer.png

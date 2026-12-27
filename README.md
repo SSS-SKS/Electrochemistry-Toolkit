@@ -4,6 +4,10 @@
 
 Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution of relaxation times (DRT). Python 3.10+. The CLI runs locally and never uploads data. Lin-KK uses NumPy. DRT adds SciPy and contour plots use Matplotlib.
 
+## Cross-temperature SOFC prediction
+
+[Activated transport, DRT constraints and model spread](TRANSFER.md) · PrOx symmetric electrodes, 15 measured spectra. Holding out complete temperatures reduced mean complex error from 8.16% to 4.72% with the physical model. Arc shape error remained near 10%.
+
 ## Diffusion and prediction across conditions
 
 [Gerischer and finite Warburg elements, profile likelihood and grouped validation](DIFFUSION.md)

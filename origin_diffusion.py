@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: MIT
 """Export and verify editable PrOx diffusion and prediction diagnostics."""
+from contextlib import contextmanager
 import argparse
 import json
 import math
 from pathlib import Path
 
 
-def export(data, out):
+@contextmanager
+def project(data, out):
     import originpro as op
 
     if out.suffix.lower() != ".opju" or out.exists() or list(out.parent.glob(out.stem+"-*.png")):
@@ -27,15 +29,15 @@ def export(data, out):
         if rows:
             return book(name, {key: [row[key] for row in rows] for key in rows[0]})
 
-    def graph(name, curves, xlabel, ylabel, limits=None, cutoff=False):
+    def graph(name, curves, xlabel, ylabel, limits=None, cutoff=False, ylim=None, symbols=False):
         page = op.new_graph(template=str(root/"line.otp"))
         page.name = name
         g = page[0]
         labels = []
         for j, (w, x, y, title) in enumerate(curves):
-            q = g.add_plot(w, y, x, type="s" if name == "Transfer" and j == 0 else "l")
+            q = g.add_plot(w, y, x, type="s" if (name == "Transfer" or symbols) and j == 0 else "l")
             q.color = ["#174b80", "#078178", "#c04a24", "#817590", "#555555"][j]
-            if name == "Transfer" and j == 0:
+            if (name == "Transfer" or symbols) and j == 0:
                 q.symbol_size = 8
             elif cutoff and j == len(curves)-1:
                 q.color = "#777777"
@@ -46,7 +48,9 @@ def export(data, out):
         g.rescale()
         if limits is not None:
             g.set_xlim(*limits)
-        if cutoff:
+        if ylim:
+            g.set_ylim(*ylim)
+        elif cutoff:
             g.set_ylim(0, 12, 2)
         else:
             g.set_ylim(0, g.axis("y").limits[1]*1.45)
@@ -57,7 +61,7 @@ def export(data, out):
                   "layer.x.label.font=font(Times New Roman);layer.y.label.font=font(Times New Roman);"
                   "xb.font=font(Times New Roman);yl.font=font(Times New Roman);legend -r;")
         g.label("Legend").text = "    ".join(labels)
-        height = 1.07 if cutoff else .92
+        height = 1.07 if cutoff or ylim else .92
         g.lt_exec("legend.font=font(Times New Roman);legend.fsize=14;"
                   "legend.x=layer.x.from+0.5*(layer.x.to-layer.x.from);"
                   f"legend.y=layer.y.from+{height}*(layer.y.to-layer.y.from);")
@@ -67,6 +71,34 @@ def export(data, out):
         op.set_show(False)
         op.new(asksave=False)
         root = Path(op.path("e"))
+        yield book, table, graph
+        if data.get("source"):
+            table("Source", [data["source"]])
+        if not op.save(str(out)):
+            raise RuntimeError("Save failed")
+        op.new(asksave=False)
+        if not op.open(str(out), asksave=False):
+            raise RuntimeError("Reopen failed")
+        for name, cols in books.items():
+            w = op.find_book("w", name)[0]
+            for j, values in enumerate(cols.values()):
+                check = w.to_list(j)
+                if len(check) != len(values) or any((a != b if isinstance(b, str) else
+                        not math.isclose(a, b, abs_tol=1e-12)) for a, b in zip(values, check)):
+                    raise ValueError(f"Mismatch in {name}, column {j}")
+        for name, count in graphs.items():
+            page = op.find_graph(name)
+            if len(page[0].plot_list()) != count:
+                raise ValueError(f"Plot mismatch in {name}")
+            page.activate()
+            page.save_fig(str(out.with_name(out.stem+"-"+name+".png")), width=1800, replace=False)
+        print("Verified", len(books), "worksheets and", len(graphs), "graphs")
+    finally:
+        op.exit()
+
+
+def export(data, out):
+    with project(data, out) as (book, table, graph):
         params, intervals, tests, local = [], [], [], []
         lines = {"fast_m": [], "slow_m": [], "fast_n": [], "cut": []}
         folds = {"temperature": [], "oxygen": []}
@@ -145,30 +177,6 @@ def export(data, out):
         w = book("Prediction", cols)
         graph("Transfer", [(w, 1, 2, "Measured"), (w, 3, 4, "450 °C out"), (w, 5, 6, "5% out")],
               r"Z' (\g(W) cm\+(2))", r"-Z'' (\g(W) cm\+(2))")
-
-        if data.get("source"):
-            table("Source", [data["source"]])
-        if not op.save(str(out)):
-            raise RuntimeError("Save failed")
-        op.new(asksave=False)
-        if not op.open(str(out), asksave=False):
-            raise RuntimeError("Reopen failed")
-        for name, cols in books.items():
-            w = op.find_book("w", name)[0]
-            for j, values in enumerate(cols.values()):
-                check = w.to_list(j)
-                if len(check) != len(values) or any((a != b if isinstance(b, str) else
-                        not math.isclose(a, b, abs_tol=1e-12)) for a, b in zip(values, check)):
-                    raise ValueError(f"Mismatch in {name}, column {j}")
-        for name, count in graphs.items():
-            page = op.find_graph(name)
-            if len(page[0].plot_list()) != count:
-                raise ValueError(f"Plot mismatch in {name}")
-            page.activate()
-            page.save_fig(str(out.with_name(out.stem+"-"+name+".png")), width=1800, replace=False)
-        print("Verified", len(books), "worksheets and", len(graphs), "graphs")
-    finally:
-        op.exit()
 
 
 if __name__ == "__main__":
