@@ -91,6 +91,8 @@ Run from the repository root. The generator refuses to overwrite an existing CSV
 
 ## 数据与方法
 
+[锌空气全电池实验排查与数据核算](ZINC-AIR.md) · 涂层附着、显色与浮膜、功率密度、续跑记录和往返能效。
+
 使用 UTF-8 逗号分隔文件。按以下顺序提供列名和数值。自己的数据请保存在仓库外，运行时直接传入文件路径。
 
 | 分析 | CSV 表头 | 输入约定 |
