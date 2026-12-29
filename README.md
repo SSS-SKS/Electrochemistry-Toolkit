@@ -1,6 +1,10 @@
+<img src="assets/cover.svg" alt="Electrochemistry Toolkit" width="100%" />
+
 # Electrochemistry Toolkit
 
 [![Tests](https://github.com/SSS-SKS/Electrochemistry-Toolkit/actions/workflows/check.yml/badge.svg)](https://github.com/SSS-SKS/Electrochemistry-Toolkit/actions/workflows/check.yml) · [MIT](LICENSE) · [中文说明](#数据与方法)
+
+[Interactive lab](https://sss-sks.github.io/SSS-SKS/eis/) · [Quick start](#quick-start) · [Validation](VALIDATION.md) · [Data formats](JOINT.md)
 
 Screen Tafel windows, fit a single RC arc or recover a nonnegative distribution of relaxation times (DRT). Python 3.10+. The CLI runs locally and never uploads data. Lin-KK uses NumPy. DRT adds SciPy and contour plots use Matplotlib.
 
